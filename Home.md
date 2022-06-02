@@ -5,7 +5,7 @@ df['RSI'] = talib.RSI(df['close'], timeperiod=N)
 
 ### 2.MOM，动量指标
 df['MOM'] = talib.MOM(df['close'], timeperiod=N)
-C表示当前收盘价，C表示当前的收盘价，Cn表示n天前的收盘价。
+C表示当前的收盘价，Cn表示n天前的收盘价。
 ![5755411d3cecfed7b10a7617be3d8ab](https://user-images.githubusercontent.com/63079631/167447767-69a3fc38-d5d4-4907-bc58-fbe9312fafbb.jpg)
 
 
@@ -17,5 +17,14 @@ df['EMA_N'] = talib.EMA(df['close'], timeperiod=N)
 ### 4.MACD 异同移动平均线
 TA-Lib库是国外程序员开发，其中MACD对应国内的DIF值；MACDsignal对应国内的DEA值；MACDhist对应国内MACD值的一半，即DIF值-DEA值
 df['MACD'], df['MACDsignal'], df['MACDhist'] = talib.MACD(df['close'], fastperiod=6, slowperiod=12, signalperiod=9)
+
+
+### 4.KDJ
+KD指标判断股票的超买超卖的现象。在实践中，K线与D线配合J线组成KDJ指标来使用。若无前一天的K或D值，则用50来代替。
+<br>![image](https://user-images.githubusercontent.com/63079631/171222197-572e1d21-2b8f-4536-b24c-b794879195ce.png)
+<br>![image](https://user-images.githubusercontent.com/63079631/171223891-2ce98d77-42ff-4990-ac3d-709abd9ef269.png)
+<br>![image](https://user-images.githubusercontent.com/63079631/171223931-83eed5ec-649c-470a-afe1-912bfd66c661.png)
+
+
 
 
